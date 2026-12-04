@@ -106,7 +106,7 @@ func set_indicator_visible(v: bool) -> void:
 func press_feedback() -> void:
 	used = true
 	if _indicator_mat:
-		_indicator_mat.set_shader_parameter("intensity", 0.45)
+		_indicator_mat.set_shader_parameter("intensity", 0.0)
 	if _visual_root:
 		var tw := create_tween()
 		tw.tween_property(_visual_root, "scale", Vector3(0.95, 0.9, 0.95), 0.06)
@@ -115,9 +115,9 @@ func press_feedback() -> void:
 func _make_indicator() -> void:
 	_indicator = MeshInstance3D.new()
 	var q := QuadMesh.new()
-	q.size = Vector2(1.5, 1.5)
+	q.size = Vector2(1.0, 1.0)
 	_indicator.mesh = q
-	_indicator_mat = Materials.glow_material(Palette.ACCENT_GLOW, 0.9, 0.7, 2.4, randf() * 6.0, 0.14)
+	_indicator_mat = Materials.glow_material(Palette.ACCENT_GLOW, 0.6, 0.72, 2.0, randf() * 6.0, 0.05)
 	_indicator.material_override = _indicator_mat
 	_indicator.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_indicator.top_level = true

@@ -47,6 +47,8 @@ func _kind_cfg(kind: String) -> Dictionary:
 		"impact": return {"amount": 8, "life": 0.35, "vmin": 0.8, "vmax": 1.8, "grav": -3.0, "smin": 0.04, "smax": 0.08, "add": true, "spread": 180.0, "up": 0.4, "color": Color(1, 1, 0.9)}
 		"gem": return {"amount": 22, "life": 0.8, "vmin": 1.0, "vmax": 3.0, "grav": -2.0, "smin": 0.06, "smax": 0.13, "add": true, "spread": 180.0, "up": 0.5, "color": Color(1, 0.85, 0.35)}
 		"confetti": return {"amount": 70, "life": 1.9, "vmin": 3.0, "vmax": 6.5, "grav": -5.5, "smin": 0.07, "smax": 0.13, "add": false, "spread": 55.0, "up": 1.0, "color": Color.WHITE, "rainbow": true}
+		"iris": return {"amount": 46, "life": 1.3, "vmin": 1.5, "vmax": 4.2, "grav": -2.5, "smin": 0.05, "smax": 0.11, "add": true, "spread": 120.0, "up": 1.0, "color": Color.WHITE, "iris": true}
+		"plume": return {"amount": 34, "life": 1.6, "vmin": 1.6, "vmax": 2.6, "grav": 0.6, "smin": 0.06, "smax": 0.13, "add": true, "spread": 14.0, "up": 1.0, "color": Color.WHITE, "iris": true}
 		"glow": return {"amount": 1, "life": 0.9, "vmin": 0.0, "vmax": 0.0, "grav": 0.0, "smin": 1.2, "smax": 1.4, "add": true, "spread": 0.0, "up": 0.0, "color": Color(1, 0.95, 0.7, 0.7), "grow": true}
 	return {}
 
@@ -83,6 +85,12 @@ func _ensure_pool(kind: String, count: int) -> void:
 			ramp.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
 			var rt := GradientTexture1D.new(); rt.gradient = ramp
 			pm.color_initial_ramp = rt
+			c = Color.WHITE
+		if cfg.get("iris", false):
+			ramp.colors = PackedColorArray([Color("ff3fb4"), Color("ff8a2a"), Color("ffe14a"), Color("39e6e0"), Color("8a5cff")])
+			ramp.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
+			var it := GradientTexture1D.new(); it.gradient = ramp
+			pm.color_initial_ramp = it
 			c = Color.WHITE
 		pm.color = c
 		var fade := Gradient.new()
@@ -125,5 +133,5 @@ func burst(kind: String, pos: Vector3, color: Color = Color(0, 0, 0, 0), size_sc
 	p.emitting = true
 
 func warm_up() -> void:
-	for k in ["spark", "dust", "impact", "gem", "confetti", "glow"]:
+	for k in ["spark", "dust", "impact", "gem", "confetti", "glow", "iris", "plume"]:
 		_ensure_pool(k, 3 if k == "confetti" else 4)

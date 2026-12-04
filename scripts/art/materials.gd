@@ -15,6 +15,11 @@ static var detail_level: float = 1.0
 
 # Style table: shader + parameters. (paint colours reference Palette.)
 static func _styles() -> Dictionary:
+	var base := _base_styles()
+	base.merge(WorldStyle.styles_all())
+	return base
+
+static func _base_styles() -> Dictionary:
 	return {
 		# ---- World 1: wooden wonders
 		"wood": {"sh": "wood", "wood_light": Palette.WOOD_LIGHT, "wood_dark": Palette.WOOD_MID, "paint_amount": 0.0, "roughness_base": 0.55, "clearcoat_amount": 0.0, "seed": 1.0},

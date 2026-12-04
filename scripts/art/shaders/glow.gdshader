@@ -17,8 +17,8 @@ void fragment() {
 	vec2 q = UV * 2.0 - 1.0;
 	float d = length(q);
 	float pulse = 0.5 + 0.5 * sin(TIME * speed + phase);
-	float r = ring_radius + 0.06 * pulse;
-	float ring = smoothstep(0.10, 0.0, abs(d - r));
+	float r = ring_radius + 0.04 * pulse;
+	float ring = smoothstep(0.045, 0.0, abs(d - r)) * smoothstep(1.0, 0.85, d);
 	float halo = smoothstep(1.0, 0.2, d) * fill * (0.6 + 0.4 * pulse);
 	float a = (ring * (0.7 + 0.5 * pulse) + halo) * intensity;
 	ALBEDO = glow_color.rgb * a;

@@ -22,6 +22,9 @@ var held := false
 var enable_audio := true
 var _base_hit := false
 var _last_pos := Vector3.ZERO
+var _settle := 0
+var _hold_pos := Vector3.ZERO
+var _snap_pending := false
 
 func _init() -> void:
 	collision_layer = 2
@@ -60,6 +63,9 @@ func hold_at(p: Vector3) -> void:
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 	freeze = true
 	global_position = p
+	_hold_pos = p
+	_snap_pending = false
+	linear_damp = 0.04
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	_prev_vel = Vector3.ZERO
@@ -68,8 +74,13 @@ func hold_at(p: Vector3) -> void:
 
 func release() -> void:
 	held = false
+	_snap_pending = true
 	freeze = false
-	_prev_vel = linear_velocity
+	global_position = _hold_pos
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	_settle = 8
+	_prev_vel = Vector3.ZERO
 
 func add_accel(a: Vector3) -> void:
 	_accel += a
@@ -81,10 +92,21 @@ func _on_body_entered(b: Node) -> void:
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	var dt := state.step
+	if _snap_pending:
+		_snap_pending = false
+		var tr := state.transform
+		tr.origin = _hold_pos
+		state.transform = tr
+		state.angular_velocity = Vector3.ZERO
+		state.linear_velocity = Vector3.ZERO
 	var v := state.linear_velocity
 	if _accel != Vector3.ZERO:
 		v += _accel * dt
 		_accel = Vector3.ZERO
+	if _settle > 0:
+		_settle -= 1
+		if v.length() > 3.0:
+			v = v.normalized() * 3.0
 	if v.length() > MAX_SPEED:
 		v = v.normalized() * MAX_SPEED
 	state.linear_velocity = v

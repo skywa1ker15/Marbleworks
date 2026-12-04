@@ -51,6 +51,8 @@ func _on_inputs_changed() -> void:
 func reset_mech() -> void:
 	super.reset_mech()
 	active = not def.has("sources")
+	_rib_phase = 0.0
+	_place_ribs()
 
 func physics_tick(dt: float) -> void:
 	if not active:

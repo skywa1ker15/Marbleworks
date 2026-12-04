@@ -2,6 +2,11 @@ class_name EnvFactory
 ## Builds the lighting rig + environment + table "diorama stage" for each world.
 
 static func sky_colors(world: int) -> Dictionary:
+	var d := _sky_base(world)
+	d.merge(WorldStyle.env(world), true)
+	return d
+
+static func _sky_base(world: int) -> Dictionary:
 	match world:
 		1: return {"top": Color("a9d8d6"), "horizon": Color("fff1d8"), "ground": Color("e6d2ad"), "bottom": Color("cdb48c"),
 				"fog": Color("f7ead0"), "sun": Color("fff0d0"), "sun_energy": 1.25, "ambient": 0.9, "fill": Color("bfe0ff")}
@@ -78,6 +83,9 @@ static func build(world: int, q: Dictionary = {}) -> Node3D:
 	fill.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	root.add_child(fill)
 	root.add_child(_table(world))
+	var dec := WorldStyle.decor(world, q)
+	if dec != null:
+		root.add_child(dec)
 	return root
 
 static func _table(world: int) -> Node3D:
@@ -95,6 +103,10 @@ static func _table(world: int) -> Node3D:
 		_:
 			style = "table_teal"
 			uvs = 0.3
+	var ov := WorldStyle.table(world)
+	if ov.has("style"):
+		style = ov["style"]
+		uvs = float(ov.get("uvs", uvs))
 	var md := MeshFactory.rounded_box(Vector3(400, 1.0, 400), 0.2, 2, Color.WHITE, uvs)
 	var mi := MeshInstance3D.new()
 	mi.mesh = md.to_mesh(Materials.get_mat(style))

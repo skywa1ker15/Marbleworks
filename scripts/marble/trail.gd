@@ -47,8 +47,8 @@ func _color_at(t: float) -> Color:
 		"sparkle": return Color(1.0, 0.9, 0.55, 0.5 * a)
 		"bubbles": return Color(0.6, 0.95, 0.9, 0.35 * a)
 		"rainbow":
-			var c := Color.from_hsv(fmod(t * 0.9 + 0.0, 1.0), 0.65, 1.0)
-			c.a = 0.7 * a
+			var c := Color.from_hsv(fmod(t * 0.8 + Time.get_ticks_msec() * 0.0004, 1.0), 0.8, 1.0)
+			c.a = 0.8 * a
 			return c
 		"flame": return Color(1.0, lerpf(0.55, 0.1, t), 0.05, 0.85 * a)
 		"stardust": return Color(0.75, 0.6, 1.0, 0.6 * a)

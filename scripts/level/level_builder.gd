@@ -106,7 +106,7 @@ static func build(def: Dictionary, level: Node) -> Result:
 	var sx := maxf(bounds.size.x + 2.4, 4.0)
 	var sz := maxf(bounds.size.z + 2.4, 4.0)
 	var base_xf := Vector3(c.x, ground_y, c.z)
-	var base_style: String = def.get("base_style", ["wood_dark", "rose", "darkwood"][clampi(int(def.get("world", 1)) - 1, 0, 2)])
+	var base_style: String = def.get("base_style", ["w1_slab", "w2_slab", "w3_slab"][clampi(int(def.get("world", 1)) - 1, 0, 2)])
 	var slab := MeshInstance3D.new()
 	slab.mesh = MeshFactory.rounded_box(Vector3(sx, 0.3, sz), 0.1, 4, Color.WHITE, 0.6).to_mesh(Materials.get_mat(base_style))
 	slab.position = base_xf + Vector3(0, -0.15, 0)

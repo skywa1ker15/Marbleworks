@@ -84,7 +84,7 @@ func _build() -> void:
 		var mi := MeshInstance3D.new()
 		mi.mesh = (vis[style] as MeshData).to_mesh(Materials.get_mat(style))
 		root.add_child(mi)
-	var base_style: String = ["wood_dark", "icing", "darkwood"][clampi(world - 1, 0, 2)]
+	var base_style: String = ["w1_slab", "w2_slab", "w3_slab"][clampi(world - 1, 0, 2)]
 	var slab := MeshInstance3D.new()
 	slab.mesh = MeshFactory.rounded_box(Vector3(10.5, 0.3, 9.5), 0.1, 4, Color.WHITE, 0.6).to_mesh(Materials.get_mat(base_style))
 	slab.position = Vector3(0, -0.15, 0)

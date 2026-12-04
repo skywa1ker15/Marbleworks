@@ -137,6 +137,7 @@ func restart() -> void:
 		(g["node"] as Node3D).visible = true
 	marble.hold_at(built.start_pos)
 	marble.trail.clear()
+	cam.reset(true)
 	moves = 0
 	gems = 0
 	elapsed = 0.0
@@ -268,6 +269,9 @@ func _physics_process(dt: float) -> void:
 	if state != State.RUNNING:
 		return
 	elapsed += dt
+	if built.goal_glow:
+		var k := 1.0 + 0.06 * sin(elapsed * 3.0)
+		built.goal_glow.scale = Vector3(k, k, k)
 	var mp := marble.global_position
 	for g in built.gems:
 		if not g["taken"] and mp.distance_to(g["pos"]) < 0.42:
@@ -276,11 +280,14 @@ func _physics_process(dt: float) -> void:
 			gems += 1
 			gems_changed.emit(gems, gems_total)
 			fx.burst("gem", g["pos"], Color(1, 0.9, 0.4), 1.0)
+			fx.burst("iris", g["pos"], Color(0, 0, 0, 0), 0.4)
 			Snd.sfx(&"gem_collect")
 			Snd.haptic("tap")
 	# goal
 	var gp := built.goal_pos
 	var hd := Vector2(mp.x - gp.x, mp.z - gp.z).length()
+	# damp inside the cup so the marble settles instead of bouncing out
+	marble.linear_damp = 1.6 if (hd < built.goal_r * 1.05 and mp.y < gp.y + 0.15 and mp.y > gp.y - 0.7) else 0.04
 	if hd < built.goal_r * 0.85 and mp.y < gp.y + 0.1 and mp.y > gp.y - 0.7:
 		_goal_t += dt
 		if _goal_t > 0.35:
@@ -325,12 +332,14 @@ func _win() -> void:
 	if gems >= gems_total: st += 1
 	result["stars"] = st
 	# celebration
-	fx.burst("confetti", built.goal_pos + Vector3(0, 0.6, 0), Color(0, 0, 0, 0), 1.2)
+	fx.burst("confetti", built.goal_pos + Vector3(0, 0.6, 0), Color(0, 0, 0, 0), 0.8)
+	fx.burst("iris", built.goal_pos + Vector3(0, 0.5, 0), Color(0, 0, 0, 0), 1.0)
+	fx.burst("plume", built.goal_pos + Vector3(0, 0.1, 0), Color(0, 0, 0, 0), 1.0)
 	fx.burst("glow", built.goal_pos + Vector3(0, 0.2, 0), Palette.GOAL_GLOW, 1.5)
 	Snd.sfx(&"goal_reach")
 	Snd.haptic("success")
-	cam._t_target = cam._t_target.lerp(built.goal_pos, 0.45)
-	cam._t_dist *= 0.8
+	cam._t_target = cam._t_target.lerp(built.goal_pos, 0.25)
+	cam._t_dist = maxf(cam.min_dist, cam._t_dist * 0.9)
 	completed.emit(result)
 
 # ------------------------------------------------------------------ scripted solution (validator + auto-play)
