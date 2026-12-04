@@ -1,0 +1,60 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="MARBLEWORKS"
+config/description="A mechanical marble puzzle game."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.4", "Mobile")
+run/max_fps=60
+boot_splash/bg_color=Color(0.9647, 0.9216, 0.8275, 1)
+boot_splash/show_image=false
+config/icon="res://icon.png"
+
+[autoload]
+
+SaveData="*res://scripts/core/save_data.gd"
+AudioMgr="*res://scripts/core/audio_mgr.gd"
+Game="*res://scripts/core/game.gd"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=540
+window/size/window_height_override=960
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=true
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="marble"
+3d_physics/layer_3="pick"
+3d_physics/layer_4="sensor"
+
+[physics]
+
+common/physics_ticks_per_second=120
+common/max_physics_steps_per_frame=12
+3d/physics_engine="Jolt Physics"
+3d/default_gravity=8.0
+3d/default_linear_damp=0.0
+3d/default_angular_damp=0.0
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.9647, 0.9216, 0.8275, 1)
+anti_aliasing/quality/msaa_3d=1
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
